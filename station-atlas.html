@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522">
+<title>Blue Line · Station Atlas</title>
+<style>
+:root{color-scheme:dark;--ink:#081524;--panel:#0e212f;--muted:#a2b8c8;--paper:#f3f7fb;--blue:#6de0ff;--line:#355064;--space:clamp(14px,3.6vw,48px)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#132b40 0,transparent 49%),#081421;color:var(--paper);font:400 15px/1.45 system-ui,-apple-system,sans-serif}
+a{color:var(--blue);text-underline-offset:.23em}a:hover{color:white}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff3a5;outline-offset:4px}
+main{width:min(1380px,100%);margin:auto;padding:var(--space)}
+.hero{display:grid;gap:10px;margin:22px 0 26px}.eyebrow,.mono{font:650 .76rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.105em}
+.eyebrow{color:var(--blue);margin:0}.hero h1{font-size:clamp(2.75rem,7vw,6rem);line-height:.98;letter-spacing:-.075em;margin:0}.hero p:last-child{margin:3px 0 0;max-width:650px;color:var(--muted);font-size:clamp(.97rem,2.4vw,1.15rem)}
+.breadcrumb{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(276px,330px);gap:18px}.map,.sidebar{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0a1c2a}
+.map{display:grid;align-content:center;min-height:460px;background:radial-gradient(ellipse at 45% 35%,#112d43,#081b2a 75%)}
+.map-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px 20px 0;color:#b5c8d8}.map-head strong{color:#f3f7fb}
+svg{display:block;width:100%;height:auto;max-height:660px;overflow:visible}svg text{font-family:system-ui,-apple-system,sans-serif}.grid{fill:none;stroke:#406077;stroke-width:1;opacity:.29}.grid-label{fill:#7290a5;font-size:12px}.connector{fill:none;stroke:#57d8ff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 10;opacity:.72}.station-point{cursor:pointer}.station-point .node{fill:#0b2131;stroke:#74dcff;stroke-width:3}.station-point .hit{fill:transparent;stroke:none}.station-point:hover .node,.station-point[aria-pressed=true] .node,.station-point:focus-visible .node{fill:#9ae8ff;stroke:#dcf8ff}.station-point:hover .station-label,.station-point[aria-pressed=true] .station-label{fill:white}.station-label{fill:#d5e6f1;font-weight:760;font-size:22px;paint-order:stroke;stroke:#0c2233;stroke-width:4px;stroke-linejoin:round}.station-num{fill:#f0fbff;font:700 11px ui-monospace,monospace;text-anchor:middle;pointer-events:none}.station-point:hover .station-num,.station-point[aria-pressed=true] .station-num,.station-point:focus-visible .station-num{fill:#0a2233}.map-note{margin:0;padding:6px 20px 17px;display:flex;gap:12px 21px;flex-wrap:wrap;color:#b8cbda;font-size:.88rem}.keyline{display:inline-block;vertical-align:middle;border-top:2px dashed var(--blue);width:24px;margin-right:8px}.keypoint{display:inline-block;vertical-align:middle;border:2px solid var(--blue);width:12px;height:12px;border-radius:50%;margin-right:8px}
+.sidebar{padding:19px;display:flex;flex-direction:column;gap:16px}.sidebar h2{font-size:1.12rem;margin:0}.stops{list-style:none;padding:0;margin:0;display:grid;gap:5px}.stops button{font:inherit;width:100%;min-height:46px;display:flex;align-items:center;gap:11px;text-align:left;color:var(--paper);background:#102738;border:1px solid #2d4555;border-radius:7px;cursor:pointer;padding:6px 11px}.stops button:hover,.stops button[aria-pressed=true]{background:#1a3b50;border-color:#6ac9eb}.stops .index{font:750 .75rem ui-monospace,monospace;color:var(--blue)}.stops .stop-name{font-weight:730}
+.card{background:#112b3a;border-top:2px solid var(--blue);border-radius:4px 4px 9px 9px;padding:13px 14px;margin-top:auto}.card h3{font-size:1.35rem;line-height:1.15;margin:.22rem 0 .5rem}.card p{margin:.36rem 0;color:#c6d9e6}.card .coordinates{margin:.8rem 0 .64rem;color:#d0e4ed;font:500 .86rem ui-monospace,monospace}.play{display:flex;align-items:center;justify-content:center;padding:10px;color:#071623;min-height:44px;background:#91eaff;border-radius:7px;font-weight:830;text-decoration:none}.play:hover{background:#def8ff;color:#071623}
+footer{color:var(--muted);display:flex;gap:10px 28px;justify-content:space-between;flex-wrap:wrap;margin-top:18px;padding:0 2px 18px;font-size:.88rem}footer span{max-width:625px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.map{min-height:0}.sidebar{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sidebar h2{grid-column:1/-1}.card{margin-top:0}}
+@media(max-width:530px){.sidebar{grid-template-columns:1fr}.map-head{padding:13px 13px 0}.map-note{padding:6px 13px 12px}.hero{margin-top:13px}.station-label{font-size:26px}.station-num{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<a class="breadcrumb" href="./">← Back to the game</a>
+<header class="hero"><p class="eyebrow">CHICAGO / BLUE LINE / 01–05</p><h1>Station atlas</h1><p>Five real CTA station points, shown north-up in route order. The playable environments are fictional interpretations, not geographic or architectural replicas.</p></header>
+<div class="shell">
+<section class="map" aria-label="Geographic station map">
+<div class="map-head mono"><strong>LOGAN SQUARE → DIVISION</strong><span>NORTH UP · METRIC SCALE</span></div>
+<svg id="atlas" viewBox="0 0 690 590" role="group" aria-label="Map showing five CTA station points">
+<title>Five CTA Blue Line station points</title><desc>Relative locations are projected from official public stop coordinates. Dashed lines connect stops in travel order and do not represent tracks.</desc>
+</svg>
+<p class="map-note"><span><i class="keypoint" aria-hidden="true"></i>Official station point</span><span><i class="keyline" aria-hidden="true"></i>Generalized connector, not track alignment</span></p>
+</section>
+<aside class="sidebar" aria-label="Station selector"><h2>Stops in order</h2><ol id="stops" class="stops"></ol>
+<section class="card"><div id="station-info" aria-live="polite"><div class="eyebrow" id="station-ordinal"></div><h3 id="station-name"></h3><p id="station-type"></p><p class="coordinates" id="coordinates"></p></div><a id="play" class="play" href="./?station=logan">Play fictional map →</a></section>
+</aside>
+</div>
+<footer><span>The atlas shows public stop points only, not platforms, entrances, access paths or a guide to the real stations. Distances on the map are horizontal.</span><a href="https://data.cityofchicago.org/Transportation/CTA-System-Information-List-of-L-Stops/8pix-ypme">Source: City of Chicago · CTA ‘L’ Stops ↗</a></footer>
+<noscript>The map needs JavaScript enabled. It works without a network connection.</noscript>
+</main>
+<script>
+const stops=[{"id":"41020","slug":"logan","name":"Logan Square","type":"Subway","lat":"41.929728","lon":"-87.708541"},{"id":"40570","slug":"california","name":"California","type":"Elevated","lat":"41.921939","lon":"-87.69689"},{"id":"40670","slug":"western","name":"Western","type":"Elevated · O’Hare branch","lat":"41.916157","lon":"-87.687364"},{"id":"40590","slug":"damen","name":"Damen","type":"Elevated","lat":"41.909744","lon":"-87.677437"},{"id":"40320","slug":"division","name":"Division","type":"Subway","lat":"41.903355","lon":"-87.666496"}];
+const svg=document.querySelector('#atlas'), list=document.querySelector('#stops');
+const radius=6378137, e2=6.69437999014e-3, radians=Math.PI/180;
+const lat0=(Number(stops[0].lat)+Number(stops.at(-1).lat))/2*radians;
+const lon0=(Number(stops[0].lon)+Number(stops.at(-1).lon))/2*radians;
+// WGS84 geodetic coordinates → Earth-centred Cartesian → local east and north (metres).
+function ecef(lat,lon){
+  const N=radius/Math.sqrt(1-e2*Math.sin(lat)**2);
+  return [N*Math.cos(lat)*Math.cos(lon),N*Math.cos(lat)*Math.sin(lon),N*(1-e2)*Math.sin(lat)];
+}
+const ref=ecef(lat0,lon0);
+function en(p){
+  const [x,y,z]=ecef(Number(p.lat)*radians,Number(p.lon)*radians).map((n,i)=>n-ref[i]);
+  return [-x*Math.sin(lon0)+y*Math.cos(lon0),-x*Math.sin(lat0)*Math.cos(lon0)-y*Math.sin(lat0)*Math.sin(lon0)+z*Math.cos(lat0)];
+}
+const enu=stops.map(en);
+const ex=enu.map(p=>p[0]), ny=enu.map(p=>p[1]);
+const west=Math.min(...ex),east=Math.max(...ex),south=Math.min(...ny),north=Math.max(...ny);
+const units=Math.min(441/(east-west),440/(north-south));
+const px=e=>98+(e-west)*units, py=n=>78+(north-n)*units;
+const point=enu.map(([e,n])=>[px(e),py(n)]);
+const NS='http://www.w3.org/2000/svg';
+function draw(el,attrs={},str=''){
+ const n=document.createElementNS(NS,el);for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val);if(str)n.textContent=str;svg.append(n);return n;
+}
+for(let e=Math.ceil((west-350)/500)*500;e<=east+350;e+=500)
+ draw('line',{x1:px(e),x2:px(e),y1:48,y2:530,class:'grid'});
+for(let n=Math.ceil((south-120)/500)*500;n<=north+240;n+=500)
+ draw('line',{x1:55,x2:638,y1:py(n),y2:py(n),class:'grid'});
+draw('polyline',{points:point.map(p=>p.join(',')).join(' '),class:'connector'});
+draw('line',{x1:619,x2:619,y1:62,y2:115,stroke:'#b5deef','stroke-width':2});
+draw('path',{d:'M 619 59 l -8 15 h 16 z',fill:'#b5deef'});
+draw('text',{x:619,y:47,fill:'#e6f5fc','font-size':16,'font-weight':800,'text-anchor':'middle'},'N');
+const sX=60, sY=552, sWidth=units*1000;
+draw('line',{x1:sX,x2:sX+sWidth,y1:sY,y2:sY,stroke:'#d8eaf6','stroke-width':2});
+[0,.5,1].forEach(k=>draw('line',{x1:sX+sWidth*k,x2:sX+sWidth*k,y1:sY-5,y2:sY+5,stroke:'#d8eaf6','stroke-width':2}));
+draw('text',{x:sX,y:sY+22,fill:'#c2d6e5','font-size':15},'0');
+draw('text',{x:sX+sWidth/2,y:sY+22,fill:'#c2d6e5','font-size':15,'text-anchor':'middle'},'500 m');
+draw('text',{x:sX+sWidth,y:sY+22,fill:'#c2d6e5','font-size':15,'text-anchor':'end'},'1 km');
+const controls=[], mapButtons=[];
+const num=i=>String(i+1).padStart(2,'0');
+for(const [i,p] of stops.entries()){
+ const [x,y]=point[i];
+ const group=draw('g',{class:'station-point',role:'button',tabindex:0,'aria-label':'Show '+p.name,'aria-pressed':'false','data-station':p.slug,transform:'translate('+x+' '+y+')'});
+ const circle=(cls,r)=>{const n=document.createElementNS(NS,'circle');n.setAttribute('class',cls);n.setAttribute('r',r);group.append(n);};
+ circle('hit',43);circle('node',15);
+ const t=document.createElementNS(NS,'text');t.setAttribute('class','station-num');t.setAttribute('y',4);t.textContent=num(i);group.append(t);
+ const title=document.createElementNS(NS,'text');
+ const side=i<4?1:-1, labelX=side*26;
+ title.setAttribute('x',labelX);title.setAttribute('y',i<4?5:-13);title.setAttribute('text-anchor',side===1?'start':'end');title.setAttribute('class','station-label');title.textContent=p.name;group.append(title);
+ group.addEventListener('click',()=>select(i));
+ group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}else arrow(e,i,mapButtons);});
+ mapButtons.push(group);
+ const li=document.createElement('li'), button=document.createElement('button');button.type='button';
+ const idx=document.createElement('span');idx.className='index';idx.textContent=num(i);idx.setAttribute('aria-hidden','true');
+ const txt=document.createElement('span');txt.className='stop-name';txt.textContent=p.name;
+ button.append(idx,txt);li.append(button);list.append(li);controls.push(button);
+ button.addEventListener('click',()=>select(i));button.addEventListener('keydown',e=>arrow(e,i,controls));
+}
+function arrow(e,i,group){
+ if(!['ArrowUp','ArrowLeft','ArrowDown','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?stops.length-1:(i+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1)+stops.length)%stops.length;
+ group[j].focus();select(j);
+}
+function select(i){
+ const p=stops[i];[controls,mapButtons].forEach(g=>g.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j))));
+ document.querySelector('#station-ordinal').textContent='STOP '+num(i)+' / 05';
+ document.querySelector('#station-name').textContent=p.name;
+ document.querySelector('#station-type').textContent=p.type;
+ document.querySelector('#coordinates').textContent=p.lat+'° N, '+p.lon.replace('-','')+'° W';
+ const play=document.querySelector('#play');play.href='./?station='+p.slug;play.setAttribute('aria-label','Play fictional '+p.name+' map');
+}
+select(Math.max(0,stops.findIndex(p=>p.slug===new URLSearchParams(location.search).get('station'))));
+</script>
+</body>
+</html>
