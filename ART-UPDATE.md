@@ -1,20 +1,11 @@
-# Gemini v57 • Four stations and a second look at Division
+# v57.3: visual repairs and station details
 
-- **Logan Square:** Glazed station brick has age and irregularity. Original neighborhood-inspired posters, conduit and small fixture details bring identity to the public station surfaces.
-- **California:** A finish pass for ornamental wood, sash, terracotta, deck boards and the nearby stylized street scene.
-- **Western (O’Hare):** Decorative pale Art Deco trim, shadowed stepped moldings, frosted underside fixtures, and fine details on platform wood and painted steel.
-- **Division, first pass:** The bank has deeper limestone reveals, glazing and archival-style display windows; the theater has a modeled marquee, warm light, and original bilingual-style poster cases.
-- **Division, second pass:** The Nelson Algren Fountain has a dark scalloped bowl, short pedestal, limestone coping, cobalt tile, muted reflective water, and a moving curtain of droplets. The running scene represents the photographed 2022 view; it is not a statement about current operation.
-- **Damen:** The v56 street-level art is retained byte-for-byte.
+This is a polish release for the five existing stations. It does not add Chicago Avenue. All work is on the existing fictional scenery; it does not add operational real-world station layouts or recreate current ad placements.
 
-These changes affect visual dressing only. The playable layouts remain fictional. Sign and display graphics where unverified are invented artwork, not actual ads or tenant records. The prior originals remain in version history. The assets are procedural and don't require new external services or downloads.
+- **Logan Square:** An original glazed mosaic and a close visual check of fixtures and boarding props. Nameboard faces clear nearby utility housings. Existing banding fix remains intact.
+- **California:** Layered street-facing casing and entrance trim, plus compact warm fixtures mounted on the existing wall. No new layout or moving parts.
+- **Western (O’Hare):** Platform sign supports reach the deck; canopy lights are attached to their overhead surface. The exterior has an original Art Deco-inspired heritage plaque.
+- **Damen:** Frosted canopy lenses, rivets and purlins, individual bench slats, and two original period-inspired prints mounted above the existing platform rail crossbars. The station nameboards are attached to canopy crossmembers and no longer project past the platform. The square inserts over the bus wheels were tucked behind the tire faces; sidewalk overlays are offset to avoid flicker.
+- **Division:** The fountain skirt reaches the plaza pavement, the bus wheel-well inserts no longer cover its tires, and pavilion windows have a laminated edge and a better-defined gasket. The bus's corrected parking position is retained.
 
-### Selected public references
-
-- [CTA Your New Blue](https://www.transitchicago.com/yournewblue/)
-- [California station preservation architect](https://jlkarch.com/work/california-blue-line-elevated-station/)
-- [Western rehabilitation photographs](https://www.chicago-l.org/stations/western-ohare.html)
-- [Home Bank and Trust City landmark record](https://webapps1.chicago.gov/landmarksweb/web/landmarkdetails.htm?lanId=12962)
-- [Chopin Theatre](https://www.chopintheatre.com/about_us.php?about_type=w)
-- [Public Building Commission: Nelson Algren Fountain](https://pbcchicago.com/projects/nelson-algren-fountain/)
-- [AlphaBeta135's July 2022 fountain photo, CC BY 4.0](https://commons.wikimedia.org/wiki/File:Polonia_Triangle_fountain_-_Chicago,_IL_-_July_2022.jpg), consulted as a reference; photography not embedded.
+All new textures are generated in the offline game modules. No changes to collision, routes, weapons, AI or gameplay are intended.
