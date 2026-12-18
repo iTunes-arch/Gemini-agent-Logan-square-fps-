@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#08131e" />
     <link rel="icon" href="./icon-192.png" />
     <title>Logan Square · Last Train</title>
-    <script type="module" crossorigin src="./assets/index-v53-dde6c81e88fc.js"></script>
+    <script type="module" crossorigin src="./assets/index-v54-d8c6bd3237fb.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/train-BwcV6xoY.js">
     <link rel="modulepreload" crossorigin href="./assets/three.module-qLRYMWTx.js">
     <link rel="modulepreload" crossorigin href="./assets/actors-CWiRq4F6.js">
@@ -188,7 +188,7 @@
 <button id="download-all" type="button" disabled><span aria-hidden="true">↓</span> UPDATE &amp; DOWNLOAD ALL</button>
 <div id="offline-meter"><progress id="offline-progress" max="1" value="0" aria-label="Offline download progress"></progress><span id="offline-size">0.0 MB / 59.7 MB saved</span></div>
 <p id="offline-status" role="status">Checking offline storage…</p>
-</section><script async src="./offline-control-v53.0.js"></script>
+</section><script async src="./offline-control-v54.0.js"></script>
       </div>
       <footer>
         <div class="line"><i></i><i></i><i></i><i></i><i></i></div>
@@ -228,7 +228,7 @@
           <label
             >Anti-aliasing<input type="checkbox" id="smooth" checked
           /></label>
-          <label>Frame statistics<input type="checkbox" id="metrics" /></label>
+          <label>Frame statistics<input type="checkbox" id="metrics" /></label><div id="station-photo-row"><button type="button" id="station-photo">Take station photo</button><p id="station-photo-note" role="status"></p></div>
         </div>
         <div hidden id="keys">
           <h2>Controls</h2>
@@ -269,5 +269,21 @@
         </div>
       </aside>
     </main>
-  </body>
+  <dialog id="station-photo-dialog" aria-labelledby="station-photo-heading">
+ <header><h2 id="station-photo-heading">Station photo</h2><button type="button" id="station-photo-close" autofocus>Close</button></header>
+ <img id="station-photo-preview" alt="The current station view, captured without the interface">
+ <a id="station-photo-download" download>Save photo</a>
+</dialog>
+<style>
+#station-photo-dialog{max-width:min(94vw,1150px);max-height:94dvh;padding:14px;border:1px solid #6e9faa;border-radius:9px;background:#0e242d;color:#e7f0ee;box-shadow:0 18px 70px #0009}
+#station-photo-dialog::backdrop{background:#0a1921d9}
+#station-photo-dialog header{display:flex;gap:24px;justify-content:space-between;align-items:center;margin-bottom:10px}
+#station-photo-dialog h2{font-size:21px;margin:0}
+#station-photo-dialog img{display:block;max-width:min(86vw,1100px);max-height:73dvh;object-fit:contain}
+#station-photo-dialog a,#station-photo-dialog button,#station-photo{display:inline-block;background:#224853;color:#fff;border:1px solid #75afbf;border-radius:6px;padding:6px 11px;font:700 13px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#station-photo-download{margin-top:8px}
+#station-photo-row{display:flex;align-items:center;gap:8px}
+#station-photo-note{font-size:11px;margin:0;color:#f5db9b}
+</style>
+</body>
 </html>

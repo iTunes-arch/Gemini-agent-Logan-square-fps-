@@ -1,46 +1,68 @@
-# Blue Line reconstruction — Damen / Division
+# Blue Line v54.0 — five-station visual pass
 
-## Scope
+This release updates the Gemini five-station build only. The original
+three-station project and its Pages deployment are untouched. Gemini v53.0
+is archived at branch `archive/v53-before-five-station-art` (commit
+`673a10a1536632f5a4aaea50eaec03fd0236cd64`).
 
-Version 53.0 is the reference-led environment pass on the five-stop Gemini build.
-The campaign, previous three stations, lean, controls, save state and offline
-pack workflow remain in place. Public-facing architectural details are informed
-by photographs; **playable layouts and world coordinates are fictional**, not
-maps or surveys of CTA property. This is not the editable-source merge into
-the original three-station project.
+## Visual direction
 
-### Damen
-- Pressed-brick, terra-cotta and dark-green architectural palette; rounded
-  stationhouse bay and curved awning; restrained neutral daylight.
-- Timber deck, blue warning edge, pale structural profiles, historical
-  gooseneck shapes and locally lit canopy. Lighting derives from fixtures and
-  broad sky; no fake shafts or directional glass streaks.
-- Exterior studies of The Robey / Northwest Tower and the Flat Iron Arts Building.
-  The stock invented distant skyscraper ring, floating skyline objects and
-  unsupported roof props are omitted. Heights and layouts are illustrative.
-- The two new community-board panels are original fictional art, not exact CTA
-  or commercial reproductions. No official artwork added as a texture.
+Use the public-facing character of the architecture, with a restrained
+cinematic interpretation of surface texture, light and atmosphere. The
+rendered stations are reference-led art, **not measured replicas**. The
+game's routes, collision and circulation remain fictional. There are no
+assumed distant towers or new copies of protected ads or public artworks.
 
-### Division
-- Blue warning edge, neutral continuous light, neutral terrazzo/stone-family
-  floor materials, glazed off-white wall surfaces and plain steel details.
-- Refined Polish Triangle public plaza vignette, blue-framed glass canopy and
-  public-facing neighborhood facade studies; fabricated background towers
-  removed. The subway remains a separate, fictional playable level.
+- **Logan Square:** quieter fired-brick joints, terrazzo/concrete surface
+  variation, neutral working fixtures and their modeled lenses. Prior
+  screen-space banding correction retained.
+- **California:** finish variations for deck timber, painted canopy
+  framing, corrugated material and historic metal/masonry surfaces.
+- **Western:** restrained satin paint, aluminum and Art Deco finish cues,
+  modeled surface textures for the perforated canopy and pale roof.
+- **Damen:** curved aged copper rim, graphite soffit with discrete warm
+  fixtures, pressed brick and terracotta profile, divided dark-green sash,
+  lattice and timber, several deliberately authored surface textures.
+- **Division:** granular worn pavers, raised-dot texture, dark track-wall
+  banding, individual neutral practicals, graphite/cobalt pavilion and
+  calmer public plaza materials.
 
-## Public visual reference register
+At High or above with anti-aliasing enabled (and when adaptive resolution
+keeps the framebuffer at 720 pixels tall or higher), Logan, Damen and
+Division reduce artificial edge halos and recover detail around practical
+lights. The lower rendering path is retained. No claim of console-
+equivalent rendering or measured speed on the user's hardware is made.
 
-| Subject | Source | Use |
-| --- | --- | --- |
-| Damen house, pressed brick, terra cotta, canopies, decking | [Preservation architect](https://jlkarch.com/work/damen-blue-line-elevated-station/) · [CTA July 2026 refresh](https://www.transitchicago.com/assets/1/6/July_2026_-__Construction_Report.pdf#page=73) | Visual review, no source texture redistribution |
-| Damen post-rehab platform | [David Wilson, 2024](https://commons.wikimedia.org/wiki/File:20241117_10_CTA_Blue_Line_L_%40_Damen_%2854281067812%29.jpg) | Materials reference |
-| Northwest Tower and Flat Iron | [Preservation contractor](https://www.centralbldg.com/project/north-west-tower/) · [Milwaukee Avenue landmark district](https://webapps1.chicago.gov/landmarksweb/web/districtdetails.htm?disId=221) · [Flatiron exterior photo](https://commons.wikimedia.org/wiki/File:Flatiron_Arts_Building,_Milwaukee_Avenue_and_North_Avenue,_Wicker_Park,_Chicago,_IL_-_Flickr_-_w_lemay.jpg) | Original facade models, no brand art or exact geography |
-| Division finishes | [CTA before/after p. 26](https://www.transitchicago.com/assets/1/6/FY2021_BUDGET_BOOK_-_FINAL_%28Online_Version%29.pdf#page=26) · [Jacob G., April 2024](https://commons.wikimedia.org/wiki/File:Platform_at_Division,_looking_southeast_(53636354811).jpg) | Lighting and finish calibration |
-| Division public plaza | [Public Building Commission](https://pbcchicago.com/projects/nelson-algren-fountain/) · [Chopin Theatre](https://www.chopintheatre.com/about_us.php?about_type=w) · [Home Bank landmark description](https://webapps1.chicago.gov/landmarksweb/web/landmarkdetails.htm?lanId=12962) | Public exterior motif studies |
-| Current ads and high-rise skyline | Open | Do not substitute invented towers or ship copies without verification and applicable rights |
+Quiet, original synthesized station ambience runs only after the
+sound context starts via a user gesture and fades when paused, muted or
+on a hidden tab. No external audio, recording or network use.
 
-The art code lives in the versioned station modules under `assets/`. The
-rest of the published runtime is the existing compiled Gemini build.
-Change the module filename on art updates, update both references in the entry
-bundle and regenerate the SHA-256/byte-count service-worker manifest. Keep
-older hashed modules available while older offline installs upgrade.
+## Reference cues
+
+- [CTA Your New Blue](https://www.transitchicago.com/yournewblue/) and
+  [Logan CTA station info](https://www.transitchicago.com/station/loga/).
+- [California historical photo sources](https://www.chicago-l.org/stations/california-ohare.html)
+  and [Western historical photo sources](https://www.chicago-l.org/stations/western-ohare.html).
+- [Damen preservation architect](https://jlkarch.com/work/damen-blue-line-elevated-station/),
+  [2022 public facade](https://commons.wikimedia.org/wiki/File:Damen_station_house.jpg)
+  and [2026 CTA finish work](https://www.transitchicago.com/assets/1/6/July_2026_-__Construction_Report.pdf#page=73).
+- [Division platform photo, 2024](https://commons.wikimedia.org/wiki/File:Platform_at_Division,_looking_southeast_(53636354811).jpg)
+  and [public pavilion photo, 2022](https://commons.wikimedia.org/wiki/File:Division_station_(CTA_Blue_Line)_entrance_-_Chicago,_IL_-_July_2022.jpg).
+
+Real-world images served as reference, not as in-game textures. All the
+new textures are local and authored procedurally. Accessing the v54 pack
+does not require a network after the download finishes.
+
+## Release and recovery
+
+Versioned entry, material modules and offline updater are in `assets/` and
+the site root. Keep older hashed paths until old installed copies have had
+a chance to update. Update both bundled references to a changed station
+module and regenerate the offline manifest. A site rollback, if needed,
+should create a reviewed follow-up commit from the archived version;
+do not force-push or remove public history.
+
+**Station photo:** Settings → Take station photo renders the current camera
+through the station color pipeline without interface or first-person overlay.
+The resulting JPEG can be saved locally; the capture does not upload and does
+not alter play or save state.
