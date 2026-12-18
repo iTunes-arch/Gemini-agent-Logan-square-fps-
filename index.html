@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#08131e" />
     <link rel="icon" href="./icon-192.png" />
     <title>Logan Square · Last Train</title>
-    <script type="module" crossorigin src="./assets/index-v52-pack-53b98f63143d.js"></script>
+    <script type="module" crossorigin src="./assets/index-v52-lean-8a831bef6508.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/train-BwcV6xoY.js">
     <link rel="modulepreload" crossorigin href="./assets/three.module-qLRYMWTx.js">
     <link rel="modulepreload" crossorigin href="./assets/actors-CWiRq4F6.js">
@@ -33,6 +33,13 @@
 #menu #intro{margin-top:0}#menu h1{font-size:11vh;margin:1vh 0 1.5vh}#menu .actions{margin-top:1vh}
 #offline-panel{margin-top:4px;padding:5px 7px}#download-all{min-height:32px;padding:5px}#offline-meter{margin-top:4px}
 }
+</style><style>
+#touch #t-lean-left,#touch #t-lean-right{position:absolute;top:calc(max(74px,17vh) + env(safe-area-inset-top));width:46px;height:47px;padding:3px 0 4px;border-radius:10px;border:1px solid #b8d8eb8c;background:#10233372;color:#fff;display:grid;justify-items:center;align-content:center;gap:1px;box-shadow:0 2px 9px #02080f35;touch-action:none}
+#touch #t-lean-left{left:calc(12px + env(safe-area-inset-left))}
+#touch #t-lean-right{left:calc(64px + env(safe-area-inset-left))}
+#touch #t-lean-left svg,#touch #t-lean-right svg{width:20px;height:20px;stroke-width:1.65}
+#touch #t-lean-left span,#touch #t-lean-right span{font:700 8px/1 system-ui,sans-serif;letter-spacing:.05em}
+#touch #t-lean-left.on,#touch #t-lean-right.on{border-color:#b3e9ff;background:#235e81bc;box-shadow:0 0 0 1px #75d8ff5f}
 </style></head>
   <body>
     <canvas id="world"></canvas>
@@ -181,7 +188,7 @@
 <button id="download-all" type="button" disabled><span aria-hidden="true">↓</span> UPDATE &amp; DOWNLOAD ALL</button>
 <div id="offline-meter"><progress id="offline-progress" max="1" value="0" aria-label="Offline download progress"></progress><span id="offline-size">0.0 MB / 59.7 MB saved</span></div>
 <p id="offline-status" role="status">Checking offline storage…</p>
-</section><script async src="./offline-control-v52.2.js"></script>
+</section><script async src="./offline-control-v52.3.js"></script>
       </div>
       <footer>
         <div class="line"><i></i><i></i><i></i><i></i><i></i></div>
@@ -239,7 +246,9 @@
             <dt>Throw grenade</dt>
             <dd>G</dd>
             <dt>Aim</dt>
-            <dd>Right click / Q</dd>
+            <dd>Right click / X</dd>
+            <dt>Lean left / right</dt>
+            <dd>Hold Q / E</dd>
             <dt>Reload</dt>
             <dd>R</dd>
             <dt>Switch weapon</dt>
@@ -250,7 +259,7 @@
           <p>
             On a phone or tablet: drag the left thumb to move (push past the
             ring to run), drag the right side to look, and use the buttons by
-            your right thumb. Add it to your Home Screen to play full screen.
+            your right thumb. Hold LEFT or RIGHT in the top left to lean. Add it to your Home Screen to play full screen.
           </p>
           <p>
             Stop each trainload before they reach the three survivors upstairs.
