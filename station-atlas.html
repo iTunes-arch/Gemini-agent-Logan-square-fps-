@@ -27,12 +27,12 @@ footer{color:var(--muted);display:flex;gap:10px 28px;justify-content:space-betwe
 <body>
 <main>
 <a class="breadcrumb" href="./">← Back to the game</a>
-<header class="hero"><p class="eyebrow">CHICAGO / BLUE LINE / 01–05</p><h1>Station atlas</h1><p>Five real CTA station points, shown north-up in route order. The playable environments are fictional interpretations, not geographic or architectural replicas.</p></header>
+<header class="hero"><p class="eyebrow">CHICAGO / BLUE LINE / 01–06</p><h1>Station atlas</h1><p>Six real CTA station points, shown north-up in route order. The playable environments are fictional interpretations, not geographic or architectural replicas.</p></header>
 <div class="shell">
 <section class="map" aria-label="Geographic station map">
-<div class="map-head mono"><strong>LOGAN SQUARE → DIVISION</strong><span>NORTH UP · METRIC SCALE</span></div>
-<svg id="atlas" viewBox="0 0 690 590" role="group" aria-label="Map showing five CTA station points">
-<title>Five CTA Blue Line station points</title><desc>Relative locations are projected from official public stop coordinates. Dashed lines connect stops in travel order and do not represent tracks.</desc>
+<div class="map-head mono"><strong>LOGAN SQUARE → CHICAGO AVENUE</strong><span>NORTH UP · METRIC SCALE</span></div>
+<svg id="atlas" viewBox="0 0 690 590" role="group" aria-label="Map showing six CTA station points">
+<title>Six CTA Blue Line station points</title><desc>Relative locations are projected from official public stop coordinates. Dashed lines connect stops in travel order and do not represent tracks.</desc>
 </svg>
 <p class="map-note"><span><i class="keypoint" aria-hidden="true"></i>Official station point</span><span><i class="keyline" aria-hidden="true"></i>Generalized connector, not track alignment</span></p>
 </section>
@@ -44,7 +44,7 @@ footer{color:var(--muted);display:flex;gap:10px 28px;justify-content:space-betwe
 <noscript>The map needs JavaScript enabled. It works without a network connection.</noscript>
 </main>
 <script>
-const stops=[{"id":"41020","slug":"logan","name":"Logan Square","type":"Subway","lat":"41.929728","lon":"-87.708541"},{"id":"40570","slug":"california","name":"California","type":"Elevated","lat":"41.921939","lon":"-87.69689"},{"id":"40670","slug":"western","name":"Western","type":"Elevated · O’Hare branch","lat":"41.916157","lon":"-87.687364"},{"id":"40590","slug":"damen","name":"Damen","type":"Elevated","lat":"41.909744","lon":"-87.677437"},{"id":"40320","slug":"division","name":"Division","type":"Subway","lat":"41.903355","lon":"-87.666496"}];
+const stops=[{"id":"41020","slug":"logan","name":"Logan Square","type":"Subway","lat":"41.929728","lon":"-87.708541"},{"id":"40570","slug":"california","name":"California","type":"Elevated","lat":"41.921939","lon":"-87.69689"},{"id":"40670","slug":"western","name":"Western","type":"Elevated · O’Hare branch","lat":"41.916157","lon":"-87.687364"},{"id":"40590","slug":"damen","name":"Damen","type":"Elevated","lat":"41.909744","lon":"-87.677437"},{"id":"40320","slug":"division","name":"Division","type":"Subway","lat":"41.903355","lon":"-87.666496"},{"id":"41410","slug":"chicago","name":"Chicago Avenue","type":"Subway · Milwaukee Avenue","lat":"41.896075","lon":"-87.655214"}];
 const svg=document.querySelector('#atlas'), list=document.querySelector('#stops');
 const radius=6378137, e2=6.69437999014e-3, radians=Math.PI/180;
 const lat0=(Number(stops[0].lat)+Number(stops.at(-1).lat))/2*radians;
@@ -110,7 +110,7 @@ function arrow(e,i,group){
 }
 function select(i){
  const p=stops[i];[controls,mapButtons].forEach(g=>g.forEach((n,j)=>n.setAttribute('aria-pressed',String(i===j))));
- document.querySelector('#station-ordinal').textContent='STOP '+num(i)+' / 05';
+ document.querySelector('#station-ordinal').textContent='STOP '+num(i)+' / 06';
  document.querySelector('#station-name').textContent=p.name;
  document.querySelector('#station-type').textContent=p.type;
  document.querySelector('#coordinates').textContent=p.lat+'° N, '+p.lon.replace('-','')+'° W';
