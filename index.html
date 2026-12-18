@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Logan Square" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="theme-color" content="#08131e" />
+    <link rel="icon" href="./icon-192.png" />
+    <title>Logan Square · Last Train</title>
+    <script type="module" crossorigin src="./assets/index-CpDZxTN2.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/train-BwcV6xoY.js">
+    <link rel="modulepreload" crossorigin href="./assets/three.module-qLRYMWTx.js">
+    <link rel="modulepreload" crossorigin href="./assets/actors-CWiRq4F6.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CcPa5cpu.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <canvas id="world"></canvas>
+    <div id="scope" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <radialGradient id="lens" r="0.5">
+            <stop offset="0.82" stop-color="#000" stop-opacity="0" />
+            <stop offset="0.95" stop-color="#05080c" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#000" stop-opacity="0.95" />
+          </radialGradient>
+          <mask id="hole">
+            <rect x="-500" y="-500" width="1000" height="1000" fill="#fff" />
+            <circle r="44" fill="#000" />
+          </mask>
+        </defs>
+        <rect x="-500" y="-500" width="1000" height="1000" fill="#000" mask="url(#hole)" />
+        <circle r="44" fill="url(#lens)" />
+        <circle r="44" fill="none" stroke="#1d2328" stroke-width="1.2" />
+        <g class="reticle" stroke="#060606" fill="#060606">
+          <line x1="-44" y1="0" x2="-12" y2="0" stroke-width="1.5" />
+          <line x1="12" y1="0" x2="44" y2="0" stroke-width="1.5" />
+          <line x1="0" y1="12" x2="0" y2="44" stroke-width="1.5" />
+          <line x1="0" y1="-44" x2="0" y2="-12" stroke-width="0.6" />
+          <line x1="-12" y1="0" x2="12" y2="0" stroke-width="0.16" />
+          <line x1="0" y1="-12" x2="0" y2="12" stroke-width="0.16" />
+          <g stroke="none">
+            <circle cx="-4" r="0.42" /><circle cx="-8" r="0.42" />
+            <circle cx="4" r="0.42" /><circle cx="8" r="0.42" />
+            <circle cy="4" r="0.42" /><circle cy="8" r="0.42" />
+            <circle cy="-4" r="0.42" /><circle cy="-8" r="0.42" />
+          </g>
+        </g>
+        <circle class="dot" r="0.55" fill="#ff2a12" />
+        <path d="M-30 -30 A42 42 0 0 1 22 -37" fill="none" stroke="#bcd6ff" stroke-opacity="0.08" stroke-width="3" />
+      </svg>
+    </div>
+    <div id="vignette"></div>
+    <div id="stamp"><span id="clock">----</span><span id="unit"></span></div>
+    <section id="hud" hidden>
+      <div id="wave"></div>
+      <div id="team"></div>
+      <div id="health"></div>
+      <div id="ammo"></div>
+      <div id="cross"></div>
+      <div id="hit"></div>
+      <div id="notice"></div>
+      <div id="stats"></div>
+      <div id="hurt"></div>
+    </section>
+    <div id="fade"></div>
+    <div id="loading" aria-live="polite">
+      <p class="kicker">NEXT STOP</p>
+      <p class="name"></p>
+      <p class="bar"><span></span></p>
+    </div>
+    <script>
+      // Arriving by train: skip the title and show the stop while it loads.
+      try {
+        var ride = JSON.parse(sessionStorage.getItem('ride') || 'null')
+        if (ride && ride.to) {
+          document.documentElement.classList.add('arriving')
+          var names = { logan: 'LOGAN SQUARE', california: 'CALIFORNIA', western: 'WESTERN', damen: 'DAMEN', division: 'DIVISION' }
+          document.querySelector('#loading .name').textContent = names[ride.to] || ''
+        }
+      } catch (e) {}
+    </script>
+    <div id="ending" hidden>
+      <div class="grade"></div>
+      <div class="dust"></div>
+      <div class="bars"><i></i><i></i></div>
+      <div class="verse v1">
+        <p>Iron spine of light &mdash;</p>
+        <p>the last of us ride its back</p>
+        <p>toward glass towers.</p>
+        <cite>from The Book of the Blue Line</cite>
+      </div>
+      <div class="verse v2">
+        <p>Ash drifts like dune sand</p>
+        <p>over stations no one guards.</p>
+        <p>The rails remember.</p>
+        <cite>from The Book of the Blue Line</cite>
+      </div>
+      <div class="verse v3">
+        <p>Hold fear like a coal;</p>
+        <p>let it burn down into light.</p>
+        <p>The train still moves on.</p>
+        <cite>from The Book of the Blue Line</cite>
+      </div>
+      <div class="card">
+        <p class="kicker">THE LINE CONTINUES</p>
+        <h2>END OF THE LINE<br />DIVISION</h2>
+        <p class="stats"></p>
+        <button id="again">RETURN TO THE PLATFORM</button>
+      </div>
+    </div>
+    <div id="rotate">
+      <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M3 14a9 9 0 0 0 7 7M21 10a9 9 0 0 0-7-7" /></svg>
+      ROTATE TO LANDSCAPE
+    </div>
+    <main id="menu">
+      <header>
+        <nav>
+          <button id="touch-toggle" aria-label="Toggle touch controls" title="Toggle touch controls" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <circle cx="12" cy="18" r="1" />
+            </svg>
+          </button>
+          <button id="audio" aria-label="Toggle sound" title="Toggle sound">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14" />
+            </svg>
+          </button>
+          <button id="settings" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9" />
+              <circle cx="9" cy="6" r="2" />
+              <circle cx="16" cy="12" r="2" />
+              <circle cx="10" cy="18" r="2" />
+            </svg>
+          </button>
+          <button id="screen" aria-label="Fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <div id="intro">
+        <div class="eyebrow" id="tag">ZOMBIE SURVIVAL</div>
+        <h1 id="title">LOGAN<br />SQUARE</h1>
+        <p id="desc">
+          Hold the stairs. Protect the survivors<br />behind the turnstiles.
+        </p>
+        <div class="actions">
+          <button id="start" disabled>
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path d="M4 2L18 10L4 18Z" /></svg
+            ><span id="startText">LOADING</span></button
+          ><button id="help">CONTROLS</button
+          ><button id="station">STATION</button>
+        </div>
+        <button hidden id="quit">RETURN TO TITLE</button>
+        <button id="build" disabled></button>
+      </div>
+      <footer>
+        <div class="line"><i></i><i></i><i></i><i></i><i></i></div>
+        <span id="edition">LOGAN SQUARE · V7</span> <span id="best"></span>
+      </footer>
+      <aside hidden id="panel">
+        <button id="close" aria-label="Close">×</button>
+        <div hidden id="options">
+          <h2>Settings</h2>
+          <label
+            >Resolution<select id="quality">
+              <option value="480">Performance · 480p</option>
+              <option value="576">Balanced · 576p</option>
+              <option value="768" selected>High · 768p</option>
+              <option value="1080">Ultra · 1080p</option>
+              <option value="1290">Extreme · 1290p</option>
+            </select></label
+          >
+          <label
+            >Controls<select id="controls">
+              <option value="auto" selected>Automatic</option>
+              <option value="touch">Touch screen</option>
+              <option value="keys">Keyboard &amp; mouse</option>
+            </select></label
+          >
+          <label
+            >Adaptive resolution<input type="checkbox" id="adaptive" checked
+          /></label>
+          <label
+            >Look sensitivity<input
+              type="range"
+              min="1"
+              max="15"
+              id="sensitivity"
+              value="6"
+          /></label>
+          <label
+            >Anti-aliasing<input type="checkbox" id="smooth" checked
+          /></label>
+          <label>Frame statistics<input type="checkbox" id="metrics" /></label>
+        </div>
+        <div hidden id="keys">
+          <h2>Controls</h2>
+          <dl>
+            <dt>Move / sprint</dt>
+            <dd>W A S D / Shift</dd>
+            <dt>Look</dt>
+            <dd>Mouse or arrows</dd>
+            <dt>Fire</dt>
+            <dd>Left click / F</dd>
+            <dt>Jump</dt>
+            <dd>Space</dd>
+            <dt>Crouch / slide (sprinting)</dt>
+            <dd>C / Ctrl</dd>
+            <dt>Throw grenade</dt>
+            <dd>G</dd>
+            <dt>Aim</dt>
+            <dd>Right click / Q</dd>
+            <dt>Reload</dt>
+            <dd>R</dd>
+            <dt>Switch weapon</dt>
+            <dd>1 – 8 / wheel</dd>
+            <dt>Pause</dt>
+            <dd>Esc / P</dd>
+          </dl>
+          <p>
+            On a phone or tablet: drag the left thumb to move (push past the
+            ring to run), drag the right side to look, and use the buttons by
+            your right thumb. Add it to your Home Screen to play full screen.
+          </p>
+          <p>
+            Stop each trainload before they reach the three survivors upstairs.
+            Walk through the rotating gates to reach them. New weapons join your
+            kit as the waves go on; each cleared wave restocks a grenade.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

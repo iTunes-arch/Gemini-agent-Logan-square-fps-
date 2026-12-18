@@ -1,0 +1,1 @@
+{"name":"Logan Square","short_name":"Logan Square","start_url":"./","display":"fullscreen","background_color":"#162436","theme_color":"#162436","lang":"en","scope":"./","display_override":["fullscreen","standalone"],"orientation":"landscape","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
