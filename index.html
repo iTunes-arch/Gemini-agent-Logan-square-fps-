@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#08131e" />
     <link rel="icon" href="./icon-192.png" />
     <title>Logan Square · Last Train</title>
-    <script type="module" crossorigin src="./assets/index-v584-242a3ae95005.js"></script>
+    <script type="module" crossorigin src="./assets/index-v585-056fcfce1c14.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/train-BwcV6xoY.js">
     <link rel="modulepreload" crossorigin href="./assets/three.module-qLRYMWTx.js">
     <link rel="modulepreload" crossorigin href="./assets/actors-CWiRq4F6.js">
@@ -40,7 +40,7 @@
 #touch #t-lean-left svg,#touch #t-lean-right svg{width:20px;height:20px;stroke-width:1.65}
 #touch #t-lean-left span,#touch #t-lean-right span{font:700 8px/1 system-ui,sans-serif;letter-spacing:.05em}
 #touch #t-lean-left.on,#touch #t-lean-right.on{border-color:#b3e9ff;background:#235e81bc;box-shadow:0 0 0 1px #75d8ff5f}
-</style><style>#station-atlas-link{position:fixed;z-index:3;top:max(9px,env(safe-area-inset-top));left:max(12px,3.5vw,env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;border-radius:5px;padding:0 11px;background:#0c2235e8;color:#bcecff;border:1px solid #6eb7d98c;text-shadow:none;white-space:nowrap;font:700 12px system-ui,sans-serif;text-decoration:none}#station-atlas-link:hover{background:#173c53;color:#fff}#station-atlas-link:focus-visible{outline:2px solid #fff;outline-offset:3px}</style></head>
+</style><style>#station-atlas-link{position:fixed;z-index:3;top:max(9px,env(safe-area-inset-top));left:max(12px,3.5vw,env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;border-radius:5px;padding:0 11px;background:#0c2235e8;color:#bcecff;border:1px solid #6eb7d98c;text-shadow:none;white-space:nowrap;font:700 12px system-ui,sans-serif;text-decoration:none}#station-atlas-link:hover{background:#173c53;color:#fff}#station-atlas-link:focus-visible{outline:2px solid #fff;outline-offset:3px}</style><link rel="stylesheet" href="./assets/player-ui-3614ec72abc2.css"></head>
   <body>
     <canvas id="world"></canvas>
     <div id="scope" aria-hidden="true">
@@ -82,7 +82,11 @@
     <section id="hud" hidden>
       <div id="wave"></div>
       <div id="team"></div>
-      <div id="health"></div>
+      <div id="health" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+  <div class="vitals-label" aria-hidden="true"><small>Health</small><strong id="health-value">100</strong></div>
+  <div class="vitals-track" aria-hidden="true"><i class="vitals-fill"></i></div>
+</div>
+<div id="player-posture" hidden></div>
       <div id="ammo"></div>
       <div id="cross"></div>
       <div id="hit"></div>
@@ -189,7 +193,7 @@
 <button id="download-all" type="button" disabled><span aria-hidden="true">↓</span> UPDATE &amp; DOWNLOAD ALL</button>
 <div id="offline-meter"><progress id="offline-progress" max="1" value="0" aria-label="Offline download progress"></progress><span id="offline-size">0.0 MB / 73.5 MB saved</span></div>
 <div id="offline-footer"><p id="offline-status" role="status">Checking offline storage…</p></div>
-</section><script async src="./offline-control-v58.4.js"></script>
+</section><script async src="./offline-control-v58.5.js"></script>
       </div>
       <footer>
         <div class="line"><i></i><i></i><i></i><i></i><i></i></div>
@@ -229,7 +233,14 @@
           <label
             >Anti-aliasing<input type="checkbox" id="smooth" checked
           /></label>
-          <label>Frame statistics<input type="checkbox" id="metrics" /></label><div id="station-photo-row"><button type="button" id="station-photo">Take station photo</button><p id="station-photo-note" role="status"></p></div>
+          <label>Camera motion<select id="camera-motion" aria-describedby="settings-feel-note">
+  <option value="steady">Steady · minimal movement</option>
+  <option value="balanced" selected>Balanced · gentle movement</option>
+  <option value="immersive">Immersive · full movement</option>
+</select></label>
+<label><span>Field of view <output id="fov-readout" for="fov">68°</output></span><input id="fov" type="range" min="60" max="85" value="68" step="1" /></label>
+<p id="settings-feel-note">Changes how the view feels without changing your walking speed. Press P or the touch pause button to adjust mid-game.</p>
+<label>Frame statistics<input type="checkbox" id="metrics" /></label><div id="station-photo-row"><button type="button" id="station-photo">Take station photo</button><p id="station-photo-note" role="status"></p></div>
         </div>
         <div hidden id="keys">
           <h2>Controls</h2>

@@ -1,0 +1,3 @@
+# Player feel · v58.5
+
+Updates the Gemini version only. Camera Motion offers Steady, Balanced, and Immersive presets. A separate vertical field-of-view slider ranges from 60° to 85°. Steady defaults for reduced-motion system users. Movement collision is sampled in short steps, the view eases small stair height changes, and footsteps follow actual travel instead of continuing as you press against a wall. Touch has finer low-travel response and reliably releases controls on pointer cancellation. A high-contrast health meter and compact stance indicator replace the original block text. Station geometry, routes, enemy rules, weapons, and sky assets are unchanged. All changes ship in the offline download.
