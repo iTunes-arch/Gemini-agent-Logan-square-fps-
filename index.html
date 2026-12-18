@@ -14,12 +14,12 @@
     <meta name="theme-color" content="#08131e" />
     <link rel="icon" href="./icon-192.png" />
     <title>Logan Square · Last Train</title>
-    <script type="module" crossorigin src="./assets/index-CpDZxTN2.js"></script>
+    <script type="module" crossorigin src="./assets/index-v52-offline-b6ebc29072cf.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/train-BwcV6xoY.js">
     <link rel="modulepreload" crossorigin href="./assets/three.module-qLRYMWTx.js">
     <link rel="modulepreload" crossorigin href="./assets/actors-CWiRq4F6.js">
     <link rel="stylesheet" crossorigin href="./assets/index-CcPa5cpu.css">
-  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <link rel="manifest" href="./manifest.webmanifest"><style>#offline-status{margin:4px 0 0;color:#d0dfef;font:11px monospace}#offline-status[data-state="ready"]{color:#3ddc84}</style></head>
   <body>
     <canvas id="world"></canvas>
     <div id="scope" aria-hidden="true">
@@ -163,7 +163,7 @@
           ><button id="station">STATION</button>
         </div>
         <button hidden id="quit">RETURN TO TITLE</button>
-        <button id="build" disabled></button>
+        <button id="build" disabled></button><p id="offline-status" role="status" hidden></p>
       </div>
       <footer>
         <div class="line"><i></i><i></i><i></i><i></i><i></i></div>
