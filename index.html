@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#08131e" />
     <link rel="icon" href="./icon-192.png" />
     <title>Logan Square · Last Train</title>
-    <script type="module" crossorigin src="./assets/index-v55-24823fd1b097.js"></script>
+    <script type="module" crossorigin src="./assets/index-v551-5a26e83eba9f.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/train-BwcV6xoY.js">
     <link rel="modulepreload" crossorigin href="./assets/three.module-qLRYMWTx.js">
     <link rel="modulepreload" crossorigin href="./assets/actors-CWiRq4F6.js">
@@ -40,7 +40,7 @@
 #touch #t-lean-left svg,#touch #t-lean-right svg{width:20px;height:20px;stroke-width:1.65}
 #touch #t-lean-left span,#touch #t-lean-right span{font:700 8px/1 system-ui,sans-serif;letter-spacing:.05em}
 #touch #t-lean-left.on,#touch #t-lean-right.on{border-color:#b3e9ff;background:#235e81bc;box-shadow:0 0 0 1px #75d8ff5f}
-</style><style>#offline-footer{display:flex;justify-content:space-between;gap:4px 12px;align-items:center;flex-wrap:wrap}#station-atlas-link{color:#9ce4ff;white-space:nowrap;font:700 11px system-ui,sans-serif;display:inline-flex;align-items:center;min-height:28px;outline-offset:3px;text-decoration:underline;text-underline-offset:3px}#station-atlas-link:hover{color:#fff}@media (pointer:coarse){#station-atlas-link{min-height:40px}}</style></head>
+</style><style>#station-atlas-link{position:fixed;z-index:3;top:max(9px,env(safe-area-inset-top));left:max(12px,3.5vw,env(safe-area-inset-left));display:flex;align-items:center;min-height:44px;border-radius:5px;padding:0 11px;background:#0c2235e8;color:#bcecff;border:1px solid #6eb7d98c;text-shadow:none;white-space:nowrap;font:700 12px system-ui,sans-serif;text-decoration:none}#station-atlas-link:hover{background:#173c53;color:#fff}#station-atlas-link:focus-visible{outline:2px solid #fff;outline-offset:3px}</style></head>
   <body>
     <canvas id="world"></canvas>
     <div id="scope" aria-hidden="true">
@@ -142,6 +142,7 @@
     </div>
     <main id="menu">
       <header>
+        <a id="station-atlas-link" href="./station-atlas.html">Station atlas</a>
         <nav>
           <button id="touch-toggle" aria-label="Toggle touch controls" title="Toggle touch controls" aria-pressed="false">
             <svg viewBox="0 0 24 24">
@@ -187,8 +188,8 @@
         <button id="build" disabled></button><section id="offline-panel" aria-label="Download for offline play">
 <button id="download-all" type="button" disabled><span aria-hidden="true">↓</span> UPDATE &amp; DOWNLOAD ALL</button>
 <div id="offline-meter"><progress id="offline-progress" max="1" value="0" aria-label="Offline download progress"></progress><span id="offline-size">0.0 MB / 59.7 MB saved</span></div>
-<div id="offline-footer"><p id="offline-status" role="status">Checking offline storage…</p><a id="station-atlas-link" href="./station-atlas.html">Station atlas</a></div>
-</section><script async src="./offline-control-v55.0.js"></script>
+<div id="offline-footer"><p id="offline-status" role="status">Checking offline storage…</p></div>
+</section><script async src="./offline-control-v55.1.js"></script>
       </div>
       <footer>
         <div class="line"><i></i><i></i><i></i><i></i><i></i></div>
